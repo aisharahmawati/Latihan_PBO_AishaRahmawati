@@ -12,9 +12,13 @@ class TiketIMAX extends Tiket {
         $this->efekGerakFitur = $data['efek_gerak_fitur'];
     }
 
+    /**
+     * OVERRIDING: Menghitung total harga untuk kelas IMAX
+     * Logika: (jumlah_kursi * hargaDasarTiket) + Rp 35.000 (biaya flat teknologi)
+     */
     public function hitungTotalHarga() {
-        $biayaTambahanIMAX = 25000;
-        return ($this->hargaDasarTiket + $biayaTambahanIMAX) * $this->jumlah_kursi;
+        $biayaTeknologiIMAX = 35000;
+        return ($this->jumlah_kursi * $this->hargaDasarTiket) + $biayaTeknologiIMAX;
     }
 
     public function tampilkanInfoFasilitas() {

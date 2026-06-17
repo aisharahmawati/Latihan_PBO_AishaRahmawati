@@ -12,8 +12,12 @@ class TiketRegular extends Tiket {
         $this->lokasiBaris = $data['lokasi_baris'];
     }
 
+    /**
+     * OVERRIDING: Menghitung total harga untuk kelas Regular
+     * Logika: Tarif standar murni (jumlah_kursi * hargaDasarTiket)
+     */
     public function hitungTotalHarga() {
-        return $this->hargaDasarTiket * $this->jumlah_kursi;
+        return $this->jumlah_kursi * $this->hargaDasarTiket;
     }
 
     public function tampilkanInfoFasilitas() {
@@ -32,7 +36,6 @@ class TiketRegular extends Tiket {
 
         $daftarTiket = [];
         while ($row = $stmt->fetch(PDO::FETCH_ASSOC)) {
-            // Instansiasi langsung menjadi objek TiketRegular
             $daftarTiket[] = new self($row);
         }
         return $daftarTiket;

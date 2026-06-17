@@ -12,9 +12,12 @@ class TiketVelvet extends Tiket {
         $this->layananButler     = $data['layanan_butler'];
     }
 
+    /**
+     * OVERRIDING: Menghitung total harga untuk kelas Velvet
+     * Logika: (jumlah_kursi * hargaDasarTiket) * 1.50 (Surcharge premium 50%)
+     */
     public function hitungTotalHarga() {
-        $biayaPremiumVelvet = 50000;
-        return ($this->hargaDasarTiket + $biayaPremiumVelvet) * $this->jumlah_kursi;
+        return ($this->jumlah_kursi * $this->hargaDasarTiket) * 1.50;
     }
 
     public function tampilkanInfoFasilitas() {
